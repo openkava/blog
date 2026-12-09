@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 年前端工具链选型指南 | OpenKava Blog</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='65' font-family='sans-serif' font-size='55' text-anchor='middle' fill='%23fff' font-weight='800'%3EOK%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="brand" aria-label="OpenKava Blog 首页">
+        <span class="mark" aria-hidden="true">OK</span>
+        OpenKava Blog
+      </a>
+      <a href="../archive.html" class="btn btn-ghost" style="padding:0.5rem 0.9rem; font-size:0.85rem;">← 归档</a>
+      <a href="#" class="theme-toggle" aria-label="切换深色/浅色模式" title="切换主题">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="9" cy="9" r="2" />
+          <path d="M21 9v-2a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2z" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="page">
+    <main class="main container">
+      <article class="post">
+        <header class="post-header">
+          <div class="post-meta">
+            <time datetime="2026-08-12">2026-08-12</time>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>工具链</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>构建</span>
+          </div>
+          <h1>2026 年前端工具链选型指南</h1>
+          <p class="post-excerpt">Vite、Turbopack、Bun、SWC 等工具横向对比，帮你选出最适合团队的构建方案。</p>
+        </header>
+
+        <div class="post-content">
+          <p>前端工具链在 2026 年已经发生了巨变：基于 Rust/Go/SWC 的编译器取代了 Babel，基于 ESM 的开发服务器让冷启动秒级，甚至有工具宣称“不需要构建步骤”。面对这么多选择，如何选型？</p>
+
+          <h2>工具横向对比</h2>
+          <table>
+            <thead>
+              <tr><th>工具</th><th>语言</th><th>定位</th><th>适用场景</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Vite</strong></td><td>Go / Rollup</td><td>开发服务器 + 构建</td><td>中小型 SPA，生态最成熟</td></tr>
+              <tr><td><strong>Turbopack</strong></td><td>Rust</td><td>Next.js 构建引擎</td><td>Next.js 项目，增量编译优秀</td></tr>
+              <tr><td><strong>Bun</strong></td><td>Zig / JavaScriptCore</td><td>运行时 + 包管理 + 构建</td><td>追求极致速度的全栈场景</td></tr>
+              <tr><td><strong>SWC</strong></td><td>Rust</td><td>编译与压缩</td><td>作为底层编译器集成到其他工具</td></tr>
+              <tr><td><td>esbuild</td></td><td>Go</td><td>极速打包</td><td>对构建速度极度敏感的库/工具</td></tr>
+            </tbody>
+          </table>
+
+          <h2>选型建议</h2>
+          <ul>
+            <li><strong>通用 Web 应用：</strong> 首选 <strong>Vite</strong>，插件生态最丰富，社区方案最多，踩坑最少。</li>
+            <li><strong>Next.js 生态：</strong> 原生使用 <strong>Turbopack</strong>，增量构建对大型项目更友好。</li>
+            <li><strong>追求极致构建速度：</strong> 可尝试 <strong>Bun</strong> 或 <strong>esbuild</strong>，但要评估插件兼容性。</li>
+            <li><strong>企业级大型单体仓库：</strong> 结合 Turborepo 与缓存策略，构建工具本身是次要的。</li>
+          </ul>
+
+          <h2>Vite 配置示例</h2>
+<pre><code>import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+  server: { port: 3000, open: true },
+  build: { outDir: "dist", sourcemap: true },
+});</code></pre>
+
+          <h2>总结</h2>
+          <p>没有绝对的“最好工具”，只有“最适合团队的工具”。优先考虑生态成熟度、团队熟悉度与长期维护成本，不要为了新而新。</p>
+          <p>返回 <a href="../archive.html">归档页</a> 浏览更多文章。</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div style="font-weight:600; color:var(--color-text);">OpenKava Blog</div>
+        <div style="font-size:0.8rem;">© 2026 OpenKava. 保留所有权利。</div>
+        <div class="socials" aria-label="社交链接">
+          <a href="#" title="GitHub" aria-label="GitHub">⌘</a>
+          <a href="#" title="Twitter" aria-label="Twitter">𝕏</a>
+          <a href="../index.html" title="返回首页" aria-label="返回首页">🏠</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

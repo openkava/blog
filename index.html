@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenKava Blog | 记录技术与思考</title>
+  <meta name="description" content="OpenKava 的个人技术博客，分享前端、架构、阅读笔记与思考。" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='65' font-family='sans-serif' font-size='55' text-anchor='middle' fill='%23fff' font-weight='800'%3EOK%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="index.html" class="brand" aria-label="OpenKava Blog 首页">
+        <span class="mark" aria-hidden="true">OK</span>
+        OpenKava Blog
+      </a>
+      <button class="mobile-menu-btn" aria-label="展开导航" aria-expanded="false">☰</button>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="archive.html">归档</a>
+        <a href="#about">关于</a>
+        <a href="#" class="theme-toggle" aria-label="切换深色/浅色模式" title="切换主题">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="9" r="2" />
+            <path d="M21 9v-2a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2z" />
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+    <main class="main container">
+      <section class="hero">
+        <span class="badge">技术 · 架构 · 阅读</span>
+        <h1>OpenKava 的技术园地</h1>
+        <p class="lead">
+          分享前端开发、系统架构、阅读笔记与日常思考。<br />
+          用代码记录生活，用文字沉淀经验。
+        </p>
+        <div class="hero-actions">
+          <a href="archive.html" class="btn btn-primary">浏览全部文章 →</a>
+          <a href="#about" class="btn btn-ghost">关于我 →</a>
+        </div>
+      </section>
+
+      <section aria-label="精选文章">
+        <div class="posts-grid">
+          <article class="post-card featured">
+            <div class="post-content">
+              <div class="post-meta">
+                <time datetime="2026-11-20">2026-11-20</time>
+                <span class="dot" aria-hidden="true">·</span>
+                <span>前端</span>
+              </div>
+              <h2><a href="posts/modern-blog.html">用现代前端技术栈重建个人博客</a></h2>
+              <p>从零搭建一套响应式、支持深色模式、代码高亮与阅读时长的静态博客，兼顾性能与阅读体验。</p>
+              <div class="post-tags">
+                <span class="tag">前端</span>
+                <span class="tag">CSS</span>
+                <span class="tag">博客</span>
+              </div>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="post-content">
+              <div class="post-meta">
+                <time datetime="2026-10-15">2026-10-15</time>
+                <span class="dot" aria-hidden="true">·</span>
+                <span>TypeScript</span>
+              </div>
+              <h2><a href="posts/ts-type-gymnastics.html">TypeScript 类型体操实战指南</a></h2>
+              <p>深入条件类型、模板字面量与递归类型，用类型系统编写可维护的类型级逻辑。</p>
+              <div class="post-tags">
+                <span class="tag">TypeScript</span>
+                <span class="tag">进阶</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <div class="post-content">
+              <div class="post-meta">
+                <time datetime="2026-09-28">2026-09-28</time>
+                <span class="dot" aria-hidden="true">·</span>
+                <span>阅读</span>
+              </div>
+              <h2><a href="posts/reading-notes.html">阅读笔记：《软件设计的哲学》</a></h2>
+              <p>记录关于复杂性、深度模块、注释与错误处理的核心观点，以及在实际项目中的应用。</p>
+              <div class="post-tags">
+                <span class="tag">阅读</span>
+                <span class="tag">架构</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <div class="post-content">
+              <div class="post-meta">
+                <time datetime="2026-08-12">2026-08-12</time>
+                <span class="dot" aria-hidden="true">·</span>
+                <span>工具链</span>
+              </div>
+              <h2><a href="posts/frontend-toolchain.html">2026 年前端工具链选型指南</a></h2>
+              <p>Vite、Turbopack、Bun、SWC 等工具横向对比，帮你选出最适合团队的构建方案。</p>
+              <div class="post-tags">
+                <span class="tag">工具链</span>
+                <span class="tag">构建</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <div class="post-content">
+              <div class="post-meta">
+                <time datetime="2026-07-03">2026-07-03</time>
+                <span class="dot" aria-hidden="true">·</span>
+                <span>生活</span>
+              </div>
+              <h2><a href="posts/digital-garden.html">数字花园：我的第二大脑建设</a></h2>
+              <p>用 Obsidian 与 Git 构建个人知识库，将碎片化笔记演化为可检索、可关联的花园。</p>
+              <div class="post-tags">
+                <span class="tag">效率</span>
+                <span class="tag">知识管理</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <div class="post-content">
+              <div class="post-meta">
+                <time datetime="2026-06-18">2026-06-18</time>
+                <span class="dot" aria-hidden="true">·</span>
+                <span>前端</span>
+              </div>
+              <h2><a href="posts/web-vitals.html">Web 性能优化：从指标到实践</a></h2>
+              <p>围绕 Core Web Vitals，梳理各项指标的优化手段与真实案例。</p>
+              <div class="post-tags">
+                <span class="tag">性能</span>
+                <span class="tag">Web Vitals</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div style="font-weight:600; color:var(--color-text);">OpenKava Blog</div>
+        <div style="font-size:0.8rem;">© 2026 OpenKava. 保留所有权利。</div>
+        <div class="socials" aria-label="社交链接">
+          <a href="#" title="GitHub" aria-label="GitHub">⌘</a>
+          <a href="#" title="Twitter" aria-label="Twitter">𝕏</a>
+          <a href="#" title="邮箱" aria-label="邮箱">✉</a>
+          <a href="archive.html" title="文章归档" aria-label="文章归档">📚</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+

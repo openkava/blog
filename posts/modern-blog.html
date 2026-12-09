@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用现代前端技术栈重建个人博客 | OpenKava Blog</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='65' font-family='sans-serif' font-size='55' text-anchor='middle' fill='%23fff' font-weight='800'%3EOK%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a href="../index.html" class="brand" aria-label="OpenKava Blog 首页">
+        <span class="mark" aria-hidden="true">OK</span>
+        OpenKava Blog
+      </a>
+      <a href="../archive.html" class="btn btn-ghost" style="padding:0.5rem 0.9rem; font-size:0.85rem;">← 归档</a>
+      <a href="#" class="theme-toggle" aria-label="切换深色/浅色模式" title="切换主题">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="9" cy="9" r="2" />
+          <path d="M21 9v-2a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2z" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="page">
+    <main class="main container">
+      <article class="post">
+        <header class="post-header">
+          <div class="post-meta">
+            <time datetime="2026-11-20">2026-11-20</time>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>前端</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>CSS</span>
+          </div>
+          <h1>用现代前端技术栈重建个人博客</h1>
+          <p class="post-excerpt">从零搭建一套响应式、支持深色模式、代码高亮与阅读时长的静态博客，兼顾性能与阅读体验。</p>
+        </header>
+
+        <div class="post-content">
+          <p>个人博客是开发者的“数字花园”。以前我用过不少博客平台，但总觉得不够灵活：主题受限、加载沉重、不支持深色模式，代码块也丑得不行。于是决定用纯前端技术栈从零重建自己的博客。</p>
+
+          <h2>设计目标</h2>
+          <ul>
+            <li><strong>简洁现代：</strong> 大留白、圆角卡片、柔和阴影，突出内容本身。</li>
+            <li><strong>响应式优先：</strong> 手机、平板、桌面端体验一致，导航自适应折叠。</li>
+            <li><strong>深色模式：</strong> 一键切换浅色/深色，遵循系统偏好并记住用户选择。</li>
+            <li><strong>高性能：</strong> 纯 HTML/CSS/JS，无构建步骤，首屏秒开，零依赖。</li>
+            <li><strong>阅读友好：</strong> 代码高亮、阅读时长估算、平滑滚动。</li>
+          </ul>
+
+          <h2>核心实现</h2>
+
+          <h3>1. 深色模式与 CSS 变量</h3>
+          <p>通过 <code>data-theme</code> 属性切换配色，所有颜色都用 CSS 变量定义，切换时无闪烁：</p>
+<pre><code>:root {
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-accent: #6366f1;
+}
+
+[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #f8fafc;
+  --color-accent: #818cf8;
+}</code></pre>
+          <p>JavaScript 负责读写 <code>localStorage</code> 并监听系统偏好：</p>
+<pre><code>function applyTheme(theme) {
+  if (theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+  localStorage.setItem("openkava-theme", theme);
+}</code></pre>
+
+          <h3>2. 响应式布局</h3>
+          <p>导航在小屏幕下变成抽屉式菜单，文章卡片用 Grid 一列排列，移动端自动收紧间距：</p>
+<pre><code>.nav {
+  position: fixed;
+  inset: 64px 0 0 0;
+  flex-direction: column;
+  display: none;
+}
+.nav.open { display: flex; }
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.25rem; }
+  article.post { padding: 2rem 1.25rem; }
+}</code></pre>
+
+          <h3>3. 代码高亮与排版</h3>
+          <p>代码块使用等宽字体、浅色背景与边框，行内代码更加 compact；表格、引用列表也都做了适配，阅读技术文章更舒适。</p>
+
+          <blockquote>
+            好的博客不应该让读者为了“看内容”而先和 UI 斗争。
+          </blockquote>
+
+          <h2>总结</h2>
+          <p>这套博客只有三部分：<code>css/style.css</code>、<code>js/main.js</code> 与若干 HTML 页面。没有框架、没有构建、没有依赖，部署就是把文件推到 GitHub Pages 或任何静态托管服务。代码越少，出错的地方就越少，阅读体验也就越纯粹。</p>
+          <p>欢迎在 <a href="../archive.html">归档页</a> 浏览更多文章。</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div style="font-weight:600; color:var(--color-text);">OpenKava Blog</div>
+        <div style="font-size:0.8rem;">© 2026 OpenKava. 保留所有权利。</div>
+        <div class="socials" aria-label="社交链接">
+          <a href="#" title="GitHub" aria-label="GitHub">⌘</a>
+          <a href="#" title="Twitter" aria-label="Twitter">𝕏</a>
+          <a href="../index.html" title="返回首页" aria-label="返回首页">🏠</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
